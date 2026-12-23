@@ -7,7 +7,7 @@ import { PROGRAMS } from "@/lib/programs";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Created To Shine Ministries' programs: the Academy, Coffee Co., Family Education, and Community Inclusion.",
+    "Explore Created To Shine Ministries' programs: the Academy, Family Education, and Community Inclusion.",
 };
 
 export default function ServicesPage() {
@@ -19,7 +19,7 @@ export default function ServicesPage() {
             <p className="text-sm font-semibold uppercase tracking-wide text-gold-dark">Services</p>
             <h1 className="mt-2 font-serif text-4xl font-semibold text-navy">Our Programs</h1>
             <p className="mt-4 max-w-2xl text-ink/80">
-              Four programs working together to equip individuals with disabilities,
+              Three programs working together to equip individuals with disabilities,
               educate families, and build inclusive communities.
             </p>
           </div>

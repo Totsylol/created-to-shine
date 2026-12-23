@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const WAYS = [
   {
     title: "Volunteer",
-    body: "Lend your time and talents to our programs, from the Coffee Co. cart to family workshops and community events.",
+    body: "Lend your time and talents to our programs, including family workshops and community events.",
   },
   {
     title: "Partner Your Church or Business",
