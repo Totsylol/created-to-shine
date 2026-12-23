@@ -25,7 +25,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           <Image
-            src="/images/brand-symbol-indigo.webp"
+            src="/images/brand-symbol-two-tone.webp"
             alt=""
             width={72}
             height={72}
