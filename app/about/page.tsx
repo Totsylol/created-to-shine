@@ -25,10 +25,6 @@ const LEADERSHIP = [
     name: "Andy Palm",
     role: "Secretary, Administration & Systems Director",
   },
-  {
-    name: "Open Position",
-    role: "Development & Communications Director",
-  },
 ];
 
 const SCRIPTURES = [
@@ -105,8 +101,6 @@ export default function AboutPage() {
               <div>
                 <dt className="font-semibold text-navy">Location</dt>
                 <dd>
-                  37706 Colonial Dr S
-                  <br />
                   Westland, MI 48185
                 </dd>
               </div>
@@ -151,7 +145,7 @@ export default function AboutPage() {
 
       <Section tone="cream">
         <h2 className="font-serif text-2xl font-semibold text-navy">Leadership</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {LEADERSHIP.map((leader) => {
             const open = leader.name === "Open Position";
             return (
