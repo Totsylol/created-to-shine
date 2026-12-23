@@ -10,19 +10,19 @@ export const metadata: Metadata = {
 
 const LEADERSHIP = [
   {
-    name: "Avdi Muco",
+    name: "Avdi",
     role: "President, Café & Employment Director",
   },
   {
-    name: "Christina Muco",
+    name: "Christina",
     role: "Vice President, Education & Training Director",
   },
   {
-    name: "Megan Tucci",
+    name: "Megan",
     role: "Treasurer, Curriculum Director",
   },
   {
-    name: "Andy Palm",
+    name: "Andy",
     role: "Secretary, Administration & Systems Director",
   },
 ];
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4 text-ink/85 leading-relaxed">
             <p>
-              After serving internationally with TeachBeyond for almost a decade,
+              After serving internationally for almost a decade,
               our founders witnessed the significant barriers many individuals
               with disabilities and their families experience across cultures.
             </p>
