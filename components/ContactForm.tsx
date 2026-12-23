@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 const CONTACT_RECIPIENT = "createdtoshineministries@gmail.com";
+const [contactName, contactDomain] = CONTACT_RECIPIENT.split("@");
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -50,7 +51,7 @@ export default function ContactForm() {
           maxLength={100}
           type="text"
           required
-          className="mt-1.5 w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-sm text-ink outline-none focus:border-navy"
+          className="mt-1.5 min-h-11 w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-base text-ink outline-none focus:border-navy"
         />
       </div>
       <div>
@@ -64,7 +65,7 @@ export default function ContactForm() {
           maxLength={254}
           type="email"
           required
-          className="mt-1.5 w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-sm text-ink outline-none focus:border-navy"
+          className="mt-1.5 min-h-11 w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-base text-ink outline-none focus:border-navy"
         />
       </div>
       <div>
@@ -77,7 +78,7 @@ export default function ContactForm() {
           maxLength={5000}
           required
           rows={5}
-          className="mt-1.5 w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-sm text-ink outline-none focus:border-navy"
+          className="mt-1.5 min-h-11 resize-y w-full rounded-md border border-gold/40 bg-cream px-3 py-2 text-base text-ink outline-none focus:border-navy"
         />
       </div>
       <div className="hidden" aria-hidden="true">
@@ -90,7 +91,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-gold px-5 py-2.5 text-base sm:w-auto font-semibold text-navy transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send Message"}
       </button>
@@ -101,8 +102,8 @@ export default function ContactForm() {
       )}
       <p className="text-sm text-ink/80">
         Prefer email?{" "}
-        <a className="break-all font-medium text-navy underline" href={`mailto:${CONTACT_RECIPIENT}`}>
-          {CONTACT_RECIPIENT}
+        <a className="wrap-anywhere font-medium text-navy underline" href={`mailto:${CONTACT_RECIPIENT}`}>
+          {contactName}@<wbr />{contactDomain}
         </a>
       </p>
     </form>
