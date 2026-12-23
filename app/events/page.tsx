@@ -16,8 +16,7 @@ export default function EventsPage() {
           No Events Scheduled Yet
         </h1>
         <p className="mt-5 leading-relaxed text-ink/80">
-          Check back soon &mdash; we&apos;ll post upcoming Coffee Co. appearances,
-          family workshops, and community events here as they&apos;re scheduled.
+          Check back soon &mdash; we&apos;ll post upcoming family workshops and community events here as they&apos;re scheduled.
         </p>
         <p className="mt-3 leading-relaxed text-ink/80">
           Want to host or co-host an event with us?
