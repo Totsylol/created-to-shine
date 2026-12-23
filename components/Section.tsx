@@ -25,7 +25,7 @@ export default function Section({
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.01 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -42,8 +42,8 @@ export default function Section({
     <section className={toneClasses}>
       <div
         ref={ref}
-        className={`mx-auto max-w-6xl px-4 py-16 transition-all duration-700 ease-out sm:px-6 sm:py-20 motion-reduce:transition-none ${
-          visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+        className={`mx-auto max-w-6xl px-4 py-12 transition-all duration-700 ease-out sm:px-6 sm:py-20 motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+          visible ? "translate-y-0 opacity-100" : "md:translate-y-6 md:opacity-0"
         } ${className}`}
       >
         {children}

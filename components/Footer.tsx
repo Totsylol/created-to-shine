@@ -19,16 +19,16 @@ export default function Footer() {
   return (
     <footer className="border-t border-gold/30 bg-navy text-cream">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div className="flex items-start gap-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex min-w-0 items-start gap-3 sm:col-span-2 lg:col-span-1">
             <Image
               src="/images/brand-symbol-two-tone.webp"
               alt=""
               width={104}
               height={104}
-              className="h-[104px] w-[104px] shrink-0 rounded-full bg-cream p-2 object-contain"
+              className="h-20 w-20 shrink-0 rounded-full bg-cream p-1.5 object-contain sm:h-24 sm:w-24 sm:p-2"
             />
-            <div>
+            <div className="min-w-0">
               <p className="font-serif text-lg font-semibold">Created To Shine Ministries</p>
               <p className="mt-1 text-sm text-cream/80">
                 A Christ-centered educational ministry equipping individuals with
@@ -42,10 +42,10 @@ export default function Footer() {
 
           <div>
             <p className="font-serif text-base font-semibold text-gold-light">Site</p>
-            <ul className="mt-2 space-y-1.5 text-sm">
+            <ul className="mt-2 grid grid-cols-2 gap-x-3 text-sm lg:grid-cols-1">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-cream/80 transition-colors hover:text-gold-light">
+                  <Link href={link.href} className="flex min-h-11 items-center text-cream/80 transition-colors hover:text-gold-light lg:min-h-0 lg:py-1">
                     {link.label}
                   </Link>
                 </li>
