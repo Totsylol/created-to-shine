@@ -10,7 +10,7 @@ export type Program = {
 export const PROGRAMS: Program[] = [
   {
     slug: "academy",
-    name: "Created To Shine Academy",
+    name: "Created To Shine Employment Academy",
     summary:
       "Structured vocational education that builds workplace skills, independence, and employment readiness for adults with disabilities.",
     details: [
@@ -22,21 +22,8 @@ export const PROGRAMS: Program[] = [
     imageAlt: "A laptop reading \"never stop learning\" in front of a bookshelf",
   },
   {
-    slug: "coffee-co",
-    name: "Created To Shine Coffee Co.",
-    summary:
-      "The hands-on vocational training arm of the Academy — a mobile coffee cart where participants gain real workplace experience.",
-    details: [
-      "Hands-on hospitality and customer service",
-      "Serving at churches, events, and businesses",
-      "A pathway toward employment partnerships",
-    ],
-    image: "/images/program-coffee.jpg",
-    imageAlt: "A latte with heart-shaped foam art on a wooden counter",
-  },
-  {
     slug: "family-education",
-    name: "Created To Shine Family Education",
+    name: "Created To Shine Family Education Program",
     summary:
       "Equipping parents and caregivers with knowledge, resources, and practical tools to support and advocate for their loved ones.",
     details: [
@@ -49,7 +36,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "community-inclusion",
-    name: "Created To Shine Community Inclusion",
+    name: "Created To Shine Community Inclusion Program",
     summary:
       "Partnering with churches and community organizations to provide education and training on disability inclusion.",
     details: [
