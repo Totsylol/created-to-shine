@@ -24,10 +24,8 @@ export default function ContactPage() {
           <ContactForm />
         </div>
         <div className="mt-8 text-sm text-ink/80">
-          <p className="font-semibold text-navy">Mailing Address</p>
+          <p className="font-semibold text-navy">Location</p>
           <p className="mt-1">
-            37706 Colonial Dr S
-            <br />
             Westland, MI 48185
           </p>
         </div>
