@@ -76,11 +76,11 @@ export default function Home() {
         <div className="mb-10 text-center">
           <h2 className="font-serif text-3xl font-semibold text-navy">Our Ministry Programs</h2>
           <p className="mx-auto mt-3 max-w-2xl text-ink/80">
-            Four programs working together to equip individuals, educate families,
+            Three programs working together to equip individuals, educate families,
             and build inclusive communities.
           </p>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((program) => (
             <ProgramCard key={program.slug} program={program} />
           ))}
