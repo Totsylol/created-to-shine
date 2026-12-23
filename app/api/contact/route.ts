@@ -31,6 +31,68 @@ function rateLimited(request: Request) {
   return false;
 }
 
+// Escape every visitor-supplied field before inserting it in the email template.
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]!);
+}
+
+function contactEmail(name: string, email: string, message: string) {
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeMessage = escapeHtml(message).replace(/\r\n|\r|\n/g, "<br />");
+  return `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New website message</title></head>
+<body style="margin:0;padding:0;background-color:#f6f1e9;color:#323d65;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f1e9;">
+    <tr><td align="center" style="padding:28px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid #e4dccd;border-radius:12px;overflow:hidden;">
+        <tr><td height="6" style="background-color:#ca973c;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="padding:28px 30px;background-color:#323d65;color:#f6f1e9;">
+          <p style="margin:0 0 4px;font-size:22px;line-height:1.3;font-family:Georgia,serif;font-weight:bold;color:#f6f1e9;">Created To Shine</p>
+          <p style="margin:0;font-size:12px;line-height:1.4;letter-spacing:2px;font-weight:bold;color:#e1bc78;">MINISTRIES</p>
+        </td></tr>
+        <tr><td style="padding:30px 30px 14px;">
+          <h1 style="margin:0 0 10px;font-size:25px;line-height:1.3;font-family:Georgia,serif;color:#323d65;">New website message</h1>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#525b72;">Someone contacted the ministry through the website.</p>
+        </td></tr>
+        <tr><td style="padding:10px 30px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f1e9;border:1px solid #e4dccd;border-radius:8px;">
+            <tr><td style="padding:16px 18px 13px;">
+              <p style="margin:0 0 5px;font-size:11px;letter-spacing:1px;font-weight:bold;color:#525b72;">FROM</p>
+              <p style="margin:0;font-size:16px;line-height:1.5;font-weight:bold;color:#323d65;overflow-wrap:anywhere;word-break:break-word;">${safeName}</p>
+            </td></tr>
+            <tr><td style="padding:0 18px 16px;">
+              <p style="margin:0 0 5px;font-size:11px;letter-spacing:1px;font-weight:bold;color:#525b72;">EMAIL ADDRESS</p>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:#323d65;overflow-wrap:anywhere;word-break:break-word;">${safeEmail}</p>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:26px 30px 0;">
+          <h2 style="margin:0 0 12px;font-size:17px;line-height:1.4;color:#323d65;">Message</h2>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr><td style="padding:17px 18px;background-color:#fbf9f5;border-left:4px solid #ca973c;border-radius:4px;font-size:15px;line-height:1.7;color:#242c49;overflow-wrap:anywhere;word-break:break-word;">${safeMessage}</td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:26px 30px 30px;">
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#525b72;"><strong style="color:#323d65;">To respond:</strong> Click Reply in your email app. Your response will go directly to the person who submitted this message.</p>
+        </td></tr>
+        <tr><td style="padding:18px 30px;background-color:#f6f1e9;border-top:1px solid #e4dccd;">
+          <p style="margin:0;font-size:12px;line-height:1.6;color:#525b72;">Sent via the contact form at <a href="https://createdtoshineministries.org/contact" style="color:#323d65;text-decoration:underline;">createdtoshineministries.org</a>.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
   port: 465,
@@ -93,7 +155,8 @@ export async function POST(request: Request) {
       to: { address: inbox, name: "Created To Shine Ministries" },
       replyTo: { address: email, name },
       subject: "New website contact message",
-      text: "Name: " + name + "\nEmail: " + email + "\n\n" + message,
+      text: `CREATED TO SHINE MINISTRIES\nNew website message\n\nFrom: ${name}\nEmail: ${email}\n\nMESSAGE\n${message}\n\nTo respond, click Reply in your email app.\nSent via createdtoshineministries.org/contact.`,
+      html: contactEmail(name, email, message),
     });
     if (!result.accepted.length) {
       return response("Unable to send your message. Please try again or email us.", 502);
