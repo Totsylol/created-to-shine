@@ -22,11 +22,11 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-3">
           <div className="flex items-start gap-3">
             <Image
-              src="/images/brand-logo-gold.webp"
-              alt="Created To Shine official logo"
+              src="/images/brand-symbol-two-tone.webp"
+              alt=""
               width={104}
               height={104}
-              className="h-[104px] w-[104px] shrink-0 object-contain"
+              className="h-[104px] w-[104px] shrink-0 rounded-full bg-cream p-2 object-contain"
             />
             <div>
               <p className="font-serif text-lg font-semibold">Created To Shine Ministries</p>
