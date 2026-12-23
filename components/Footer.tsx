@@ -35,8 +35,6 @@ export default function Footer() {
                 disabilities and their families. Serving Wayne County, Michigan.
               </p>
               <p className="mt-2 text-sm text-cream/80">
-                37706 Colonial Dr S
-                <br />
                 Westland, MI 48185
               </p>
             </div>
