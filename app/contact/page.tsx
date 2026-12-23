@@ -20,7 +20,7 @@ export default function ContactPage() {
           one of our programs? Fill out the form below and we&apos;ll get back
           to you.
         </p>
-        <div className="mt-8 rounded-xl border border-gold/30 bg-cream-dark p-6">
+        <div className="mt-8 rounded-xl border border-gold/30 bg-cream-dark p-4 sm:p-6">
           <ContactForm />
         </div>
         <div className="mt-8 text-sm text-ink/80">
