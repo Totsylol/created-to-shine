@@ -37,16 +37,16 @@ export default function DonatePage() {
           <h2 className="font-serif text-lg font-semibold text-navy">
             Nonprofit Status
           </h2>
-          <dl className="mt-3 space-y-2 text-sm text-ink/80">
-            <div className="flex justify-between gap-4">
+          <dl className="mt-3 space-y-3 text-sm text-ink/80">
+            <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
               <dt className="font-medium text-navy">EIN</dt>
               <dd>42-4268107</dd>
             </div>
-            <div className="flex justify-between gap-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
               <dt className="font-medium text-navy">Status</dt>
               <dd>501(c)(3) as of July 17, 2026</dd>
             </div>
-            <div className="flex justify-between gap-4">
+            <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
               <dt className="font-medium text-navy">Public charity status</dt>
               <dd>170(b)(1)(A)(vi)</dd>
             </div>
