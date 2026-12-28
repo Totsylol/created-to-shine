@@ -192,6 +192,23 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
+        <div className="mt-10 border-t border-cream/20 pt-8">
+          <h3 className="font-serif text-xl font-semibold text-gold-light sm:text-2xl">
+            Our Statement of Faith
+          </h3>
+          <p className="mt-3 max-w-3xl leading-relaxed text-cream/85">
+            We ascribe to{" "}
+            <a
+              href="https://worldea.org/who-we-are/statement-of-faith/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-gold-light underline underline-offset-4 transition-colors hover:text-cream"
+            >
+              the statement of faith of the World Evangelical Alliance
+            </a>{" "}
+            that grounds our understanding of God and His world.
+          </p>
+        </div>
       </Section>
     </>
   );
